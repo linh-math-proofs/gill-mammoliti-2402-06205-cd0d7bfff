@@ -1,0 +1,636 @@
+\documentclass[reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Hamiltonian Row Cycles in Almost Every Random Latin Square},
+  pdfauthor={Linh V. H. Le},
+  hidelinks
+}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\sw}{sw}
+\newcommand{\dtv}{\operatorname{d}_{\mathrm{TV}}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bL}{\mathbf L}
+\newcommand{\bsig}{\boldsymbol\sigma}
+\newcommand{\ts}{\tilde\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Etyp}{\mathcal E_{\mathrm{typ}}}
+\newcommand{\Ecyc}{\mathcal E_{\mathrm{cyc}}}
+\newcommand{\Eit}{\mathcal E_{\mathrm{it}}}
+\newcommand{\Gmax}{\mathcal G_{\max}}
+\newcommand{\Rrem}{R_{\mathrm{rem}}}
+
+\title{Hamiltonian Row Cycles in Almost Every Random Latin Square}
+\author{Linh V. H. Le}
+\address{Unaffiliated, USA}
+\email{vhlinhle@gmail.com}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Gill, Mammoliti, and Wanless conjectured that asymptotically almost all
+Latin squares of order $n$ contain a row cycle of length $n$. We prove
+this together with their prediction that such Hamiltonian row cycles are
+typically linear in number: if $H(\bL)$ counts the pairs of rows of a
+uniformly random Latin square $\bL$ that form a single $n$-cycle, then
+$\E H(\bL)=(1+O(n^{-c}\log^2n))\,en/2$ and
+$\Var H(\bL)=O(n^{2-c}\log^2 n)$ for an absolute constant $c>0$, so
+$\Pr[H(\bL)=0]=O(n^{-c}\log^2n)$. The argument builds on the two-row
+theory of Kopfov\'a, Kwan, Montgomery, and Petrova. We replace their
+isotopy-based non-degeneracy hypothesis by a pointwise typicality
+condition that allows conditioning on three or four full rows, and we
+compare the cycle type of a second pair of rows, conditioned on the
+first pair forming an $n$-cycle, along an intercalate-switching walk on
+partitions; conflicts on the merged side of each switching are controlled
+by reversing the order of conditioning.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In \emph{Canonical labelling of Latin squares in average-case polynomial
+time} \cite{GMW25}, Michael J. Gill, Adam Mammoliti, and Ian M. Wanless
+showed that an $n\times n$ Latin square $L$ can be canonically labelled in
+time $O(n^{\log_2 n-\log_2\ell(L)+3})$, where $\ell(L)$ is the length of
+the longest row cycle of $L$, and in average-case time $O(n^5)$. The
+average-case bound rests on lower bounds for $\ell(\bL)$ when $\bL$ is
+uniformly random: Cavenagh, Greenhill, and Wanless \cite[Thm.~4.9]{CGW08}
+showed that the first two rows have at most $9\sqrt n$ cycles with very
+high probability, giving $\ell(\bL)\ge\sqrt n/9$, and Gill, Mammoliti,
+and Wanless \cite[Theorem~9]{GMW25} improved this to
+$\ell(\bL)\ge n^{1/2}\log^{1-\eps}n$. On the basis of simulations they
+posed the following (\cite[\S7, Conjecture~3]{GMW25}).
+
+\begin{conjecture}[Gill--Mammoliti--Wanless]\label{conj:gmw}
+Let $\ell(L)$ denote the length of the longest row cycle in a Latin
+square $L$. As $n\to\infty$, asymptotically almost all Latin squares of
+order $n$ have $\ell(L)=n$.
+\end{conjecture}
+
+They added that a linear number of Hamiltonian row cycles among the
+$\binom n2$ pairs of rows would bring the average-case running time down
+to $O(n^4)$. The natural prediction comes from the recent work of
+Kopfov\'a, Kwan, Montgomery, and Petrova \cite{KKMP26}, who proved
+(resolving a conjecture going back to Cameron and to Cavenagh, Greenhill,
+and Wanless) that the permutation induced by two rows of $\bL$ is within
+$o(1)$ in total variation of a uniform derangement, and in particular is
+a single $n$-cycle with probability $(1+o(1))e/n$
+\cite[Theorems~1.2 and~1.5(b)]{KKMP26}. Summing over pairs gives mean
+$\sim en/2$; the difficulty is the second moment, which requires the
+joint law of two pairs of rows. As Kopfov\'a, Kwan, Montgomery, and
+Petrova point out \cite[\S1.5]{KKMP26}, their conditioning framework does
+not extend to $k>2$ rows, because $k\times n$ Latin rectangles come in
+exponentially many structurally different isotopy classes, so the
+isotopy-orbit averaging behind their non-degeneracy hypothesis gives no
+useful control.
+
+\begin{theorem}\label{thm:main}
+Let $\bL\sim\Unif(\LL_n)$, let $\bsig\sim\Unif(\DD_n)$ be a uniform
+derangement of $[n]$, write $\Pi_{i,j}(\bL)\vdash n$ for the
+cycle-length partition of the derangement induced by distinct rows $i,j$
+and $\Pi(\bsig)$ for that of $\bsig$, and let $H(\bL)$ be the number of
+unordered pairs of distinct rows of $\bL$ forming a single row cycle of
+length $n$. There is an absolute constant $c\in(0,1/5]$ such that, as
+$n\to\infty$:
+\begin{enumerate}
+\item $\E H(\bL)=\bigl(1+O(n^{-c}\log^2n)\bigr)\,\frac e2\,n$;
+\item for both $(a,b)\in\{(3,4),(1,3)\}$, uniformly over partitions
+$\nu\vdash n$ with fewer than $\log^2n$ parts and no part of size $1$,
+\[
+\Pr\bigl[\Pi_{a,b}(\bL)=\nu\bigm|\Pi_{1,2}(\bL)=(n)\bigr]
+=\bigl(1+O(n^{-c}\log^2n)\bigr)\Pr[\Pi(\bsig)=\nu],
+\]
+so the conditional law of $\Pi_{a,b}(\bL)$ is within
+$O(n^{-c}\log^2n)$ of that of $\Pi(\bsig)$ in total variation, and
+$\Pr[\Pi_{1,2}(\bL)=\Pi_{a,b}(\bL)=(n)]=(1+O(n^{-c}\log^2n))(e/n)^2$;
+\item $\Var H(\bL)=O(n^{2-c}\log^2n)$; hence for every $\eta\in(0,1)$,
+\[
+\Pr\bigl[|H(\bL)-\E H(\bL)|\ge\eta\,\E H(\bL)\bigr]=O(\eta^{-2}n^{-c}\log^2n),
+\]
+and in particular $\Pr[\ell(\bL)<n]=\Pr[H(\bL)=0]=O(n^{-c}\log^2n)$.
+\end{enumerate}
+\end{theorem}
+
+Conjecture~\ref{conj:gmw} and the linear-count prediction both follow.
+Item~(2) covers a disjoint pair $\{3,4\}$ and an overlapping pair
+$\{1,3\}$; by row symmetry these are the only two cases needed for the
+second moment.
+
+Our proof has two ingredients. First (Section~\ref{sec:typ}), we isolate
+the only two places where \cite[Theorem~5.7]{KKMP26} uses isotopy-class
+non-degeneracy and replace that hypothesis by \emph{pointwise
+typicality}: the conditioned partial square must make a fixed global
+typicality event overwhelmingly likely. By Markov's inequality almost
+every $3\times n$ or $4\times n$ rectangle is typical, which is all we
+need. Second (Section~\ref{sec:walk}), we run the switching comparison of
+\cite[\S6]{KKMP26} for the pair $\{a,b\}$ inside the event
+$\{\Pi_{1,2}(\bL)=(n)\}$, along a graph on partitions in which every
+merge involves a largest part. On the split side this makes the switching
+deterministically almost always admissible; on the merged side we bound
+the admissibility loss by first conditioning only on the two rows
+$\{a,b\}$, where \cite[Theorem~5.7]{KKMP26} applies unmodified to a
+fourth binomial moment, and only then paying a factor $O(n)$ to condition
+on $\{\Pi_{1,2}(\bL)=(n)\}$.
+
+\subsection*{Conventions}
+We write $[n]=\{1,\dots,n\}$, $\log$ is natural, and asymptotics are as
+$n\to\infty$. As in \cite{KKMP26}, a Latin square is a set of triples
+$(r,c,s)\in[n]^3$; $\LL_n\subseteq\PP_n$ are the Latin and partial Latin
+squares, $H,H'\in\PP_n$ are \emph{compatible} if $H\cup H'\in\PP_n$, and
+$\LL_n(H)=\{L\in\LL_n:H\subseteq L\}$. For $X\subseteq[n]$, $L[X]$ is the
+restriction of $L$ to rows $X$, and $L[[k]]=L[\{1,\dots,k\}]$. For
+distinct rows $r_1,r_2$ we use the symbol derangement
+$\sigma_{r_1,r_2}(L)\colon L_{r_1,c}\mapsto L_{r_2,c}$ of \cite{KKMP26}
+and the conjugate column derangement $\ts_{r_1,r_2}(L)$ sending each
+column $c$ to the unique column $c'$ with $L_{r_1,c'}=L_{r_2,c}$; both
+have cycle type $\Pi_{r_1,r_2}(L)\vdash n$, whose parts are the lengths
+of the row cycles in rows $r_1,r_2$. Thus
+$H(L)=\sum_{i<j}\mathbf 1\{\Pi_{i,j}(L)=(n)\}$ and $\ell(L)=n$ iff
+$H(L)\ge1$. For $\lambda\vdash n$, $|\lambda|$ is the number of parts,
+$\lambda_s$ the multiplicity of $s$, and $\max(\lambda)$ the largest
+part. For $\lambda$ with $\lambda_1=0$ put
+\[
+Q_0(\lambda)=\prod_{j\ge2}\frac1{j^{\lambda_j}\lambda_j!},\qquad
+Q(\lambda)=\Pr[\Pi(\bsig)=\lambda]=\frac{n!}{|\DD_n|}\,Q_0(\lambda).
+\]
+
+\emph{Switching rule.} An intercalate is a $2\times2$ Latin subsquare;
+switching it exchanges its two symbols. If an intercalate $I$ uses row
+$b$, a row other than $a$, and columns $y,y'$, then
+$\ts_{a,b}(\sw_I(L))=\ts_{a,b}(L)\circ(y\;y')$. So switching merges the
+cycles through $y,y'$ if they differ, and if $y'=v_0$, $y=v_s$ lie on one
+cycle $(v_0,\dots,v_{u-1})$ it splits it into $(v_1,\dots,v_s)\ni y$ of
+length $s$ and $(v_{s+1},\dots,v_{u-1},v_0)\ni y'$ of length $u-s$.
+Conversely, merging an $s$-cycle through $y$ with a cycle through $y'$
+produces a cycle with $y=\ts_{a,b}^{\,s}(y')$.
+
+\subsection*{Imported results}
+We use four results of Kopfov\'a, Kwan, Montgomery, and Petrova
+\cite{KKMP26}, in their notation.
+\begin{enumerate}
+\item[(S1)] \emph{Cycle-count tail} \cite[Theorem~3.1]{KKMP26}, derived
+from a switching estimate of Cavenagh, Greenhill, and Wanless
+\cite[Lemma~3.12]{CGW08}: if $X=|\Pi_{1,2}(\bL)|$, then
+$\Pr[X\ge4\log n+t]\le2\exp\bigl(-t^2/(8\log n+2t/3)\bigr)$ for all
+$t\ge0$.
+\item[(S2)] \emph{Intercalate concentration}
+\cite[Definition~4.1 and Lemma~4.2]{KKMP26}, building on Greenhill,
+Kopfov\'a, Kwan, and Petrova \cite[Lemma~3.20]{GKKP26} and Kwan, Sah, and
+Sawhney \cite{KSS22}: for $|X|\le n/10$, with probability
+$1-\exp(-\Omega(n^{1.1}))$ the rectangle $\bL[X]$ is
+\emph{intercalate-good}, i.e.\ for every choice of column-pair sets
+$(\Gamma_r)_{r\in X}$, a uniform completion of $\bL[X]$ has, with
+probability $1-\exp(-\Omega(n^{1.1}))$,
+$\frac1{n-|X|}\sum_{r\in X}|\Gamma_r|+O(|X|^2+n^{1.999})$ intercalates
+using a row $r\in X$, a row outside $X$, and a column pair in $\Gamma_r$.
+\item[(S3)] \emph{Conditional probabilities}
+\cite[Definitions~5.3, 5.6 and Theorem~5.7]{KKMP26}: $H\in\PP_n$ is
+\emph{$p$-non-degenerate} if some family of pairwise incompatible partial
+squares isotopic to $H$ has $|\mathcal H|\Pr[H\subseteq\bL]\ge p$. For
+fixed $h$ there is $c_h>0$ such that if $(H_1,H_2)$ is $h$-row-good (or
+$h$-symbol-good)---$H_1,H_2$ compatible, $H_1$ is
+$\exp(-\log^{10}n)$-non-degenerate and features at most $h$ rows, each
+appearing at most $h$ or exactly $n$ times, and the at most $h$ triples
+of $H_2$ share one row absent from $H_1$---then
+$\Pr[H_2\subseteq\bL\mid H_1\subseteq\bL]=(1+O(n^{-c_h}))\,n^{-|H_2|}$.
+\item[(S4)] \emph{Partition comparison}
+\cite[Fact~3.5, Definition~6.1, Theorem~6.3]{KKMP26}: there is $c_1>0$
+such that if $\lambda,\mu\vdash n$ have no parts of size $1$, $\mu$ is
+obtained from $\lambda$ by splitting one part in two, and one of
+$\Pr[\Pi_{1,2}(\bL)=\lambda]$, $\Pr[\Pi_{1,2}(\bL)=\mu]$ is at least
+$\exp(-\log^9n)$, then
+$\Pr[\Pi_{1,2}(\bL)=\mu]/\Pr[\Pi_{1,2}(\bL)=\lambda]=(1+O(n^{-c_1}))\,Q(\mu)/Q(\lambda)$.
+\end{enumerate}
+
+\section{Conditioning on three or four rows: pointwise typicality}\label{sec:typ}
+
+In \cite[\S5]{KKMP26}, non-degeneracy is used only through
+\cite[Fact~5.4]{KKMP26}: an isotopy-invariant rare event stays rare after
+conditioning on $H\subseteq\bL$. We build that conclusion into the
+hypothesis. Recall from \cite[Definitions~5.15--5.17]{KKMP26} the
+$\delta$-excising and $\delta$-repairing intercalates (relative to a row
+$x$, a column $y$ and a row $r$) and the notion of a Latin square being
+\emph{$(\delta,h_1)$-row-intercalate-typical}: for all $x,y$ and all
+forbidden sets $F_{\mathrm r},F_{\mathrm c},F_{\mathrm s}$ of size at most
+$h_1$, all but $n^{0.9995}$ rows $r$ carry $(1\pm n^{-\delta/2})n^{1-3\delta}$
+excising, respectively $(1\pm n^{-\delta/2})n^{1-\delta}$ repairing,
+intercalates avoiding the forbidden sets.
+
+\begin{definition}\label{def:typ}
+Fix $h=5$ and $\eps=10^{-6}$. Let $\Ecyc$ be the event that every pair of
+rows, every pair of columns, and every pair of symbols induces a
+permutation with at most $\log^{200}n$ cycles, and $\Eit$ the event that
+every $S_3$-conjugate of $L$ is $(\delta,h+1)$-row-intercalate-typical for
+both $\delta\in\{\eps,\eps/10\}$. Put $\Etyp=\Ecyc\cap\Eit$. We call
+$H\in\PP_n$ \emph{$q$-typical} if $\LL_n(H)\ne\emptyset$ and
+$\Pr[\bL\notin\Etyp\mid H\subseteq\bL]\le q$.
+\end{definition}
+
+\begin{proposition}\label{prop:rare}
+$\Etyp$ is invariant under isotopy and $S_3$-conjugation, and
+$\Pr[\bL\notin\Etyp]\le\exp(-\log^{198}n)$ for large $n$.
+\end{proposition}
+
+\begin{proof}
+Invariance is built into the definition. Each pair of rows, columns, or
+symbols has the law of $\Pi_{1,2}(\bL)$ by conjugation symmetry, so (S1)
+with $t=\log^{200}n-4\log n$ and a union bound over $3\binom n2$ pairs
+give $\Pr[\bL\notin\Ecyc]\le\exp(-\log^{199}n)$.
+
+For $\Eit$ it suffices, by symmetry, to treat the identity conjugate and
+one $\delta\in\{\eps,\eps/10\}$ (note $3\delta<0.0005$); we follow the
+union bound in the proof of \cite[Lemma~5.18]{KKMP26}. If $L\in\Ecyc$
+fails typicality for some $(x,y,F_{\mathrm r},F_{\mathrm c},F_{\mathrm s})$,
+then by pigeonhole there is a set $X'$ of $\lfloor n^{0.9995}/4\rfloor$
+rows all failing in the same regime (excising or repairing) and with the
+same sign. Put $X=X'\cup\{x\}\cup F_{\mathrm r}$ and $R=L[X]$. For
+$r\in X'\setminus(F_{\mathrm r}\cup\{x\})$, the set $\Gamma_r$ of column
+pairs whose intercalate with row $r$ would be excising (or repairing) and
+avoid $F_{\mathrm c},F_{\mathrm s}$ is determined by $R$ and has size
+$(1-O(n^{-\delta}))n^{2-3\delta}$ (or $(1-O(n^{-\delta}))n^{2-\delta}$,
+since $|C_r|\ge n^{1-\delta}-n^{1-2\delta}$ means only $C_r$ itself and
+cycles shorter than $n^{1-2\delta}$---at most
+$n^{1-\delta}+n^{1-2\delta}\log^{200}n=O(n^{1-\delta})$ columns on
+$\Ecyc$---are excluded); set $\Gamma_r=\emptyset$ for the remaining
+$O(1)$ rows $r\in X\setminus(X'\setminus(F_{\mathrm r}\cup\{x\}))$. On
+$\Ecyc$, intercalates with both rows in $X$ number at most
+$|X|^2\log^{200}n=o(|X'|\,n^{1-3\delta-\delta/2})$, and
+$|X'\setminus(F_{\mathrm r}\cup\{x\})|=|X'|-O(1)$. Since
+$|X'|n^{1-3\delta-\delta/2}\ge n^{1.9994}\gg|X|^2+n^{1.999}$ and
+$n-|X|=(1-O(n^{-0.0005}))n$ with $\delta<0.0005$, the uniform failure
+over $r\in X'\setminus(F_{\mathrm r}\cup\{x\})$ contradicts the
+intercalate count of (S2) except on an event of probability
+$\exp(-\Omega(n^{1.1}))$. A union bound over the
+$\exp(O(n^{0.9995}\log n))$ choices of $(x,y,F_{\mathrm r},F_{\mathrm
+c},F_{\mathrm s},X')$, regime, sign, conjugate and $\delta$ gives
+$\Pr[\bL\in\Ecyc\setminus\Eit]\le\exp(-\Omega(n^{1.1}))$.
+\end{proof}
+
+\begin{lemma}\label{lem:markov}
+Let $k\in\{3,4\}$, let $\mathcal H$ be a family of $k\times n$ Latin
+rectangles on rows $[k]$, and let $\mathcal E=\bigsqcup_{H_1\in\mathcal
+H}\LL_n(H_1)$ with $\Pr[\bL\in\mathcal E]\ge\exp(-\log^{10}n)$. If
+$\bL'\sim\Unif(\mathcal E)$, then $\bL'[[k]]$ is
+$\exp(-\log^{12}n)$-typical with probability at least
+$1-\exp(-\log^{18}n)$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:rare},
+$\Pr[\bL'\notin\Etyp]\le\exp(-\log^{198}n+\log^{10}n)\le\exp(-\log^{197}n)$. Writing
+$p(H_1)=\Pr[\bL\notin\Etyp\mid H_1\subseteq\bL]$, we have
+$\E\,p(\bL'[[k]])=\Pr[\bL'\notin\Etyp]$, and Markov's inequality gives
+$\Pr[p(\bL'[[k]])>\exp(-\log^{12}n)]\le\exp(-\log^{197}n+\log^{12}n)$.
+\end{proof}
+
+\begin{theorem}\label{thm:pointwise}
+Fix $h_0\in\{3,4\}$. There is an absolute $c_0>0$ such that the
+following holds for large $n$. Let $H_1,H_2\in\PP_n$ be compatible, with
+$H_1$ $\exp(-\log^{12}n)$-typical and featuring at most $h_0$ rows, each
+appearing at most $h_0$ or exactly $n$ times, and with the at most $h_0$
+triples of $H_2$ sharing a row $r_0$ absent from $H_1$. Then
+\[
+\Pr[H_2\subseteq\bL\mid H_1\subseteq\bL]=\bigl(1+O(n^{-c_0})\bigr)\,n^{-|H_2|}.
+\]
+\end{theorem}
+
+In other words, (S3) holds with $\exp(-\log^{10}n)$-non-degeneracy
+replaced by $\exp(-\log^{12}n)$-typicality.
+
+\begin{proof}
+The row--symbol transpose $\Theta(r,c,s)=(s,c,r)$ preserves
+$\Unif(\LL_n)$ and $\Etyp$, so $\tilde H_1=\Theta(H_1)$ is
+$\exp(-\log^{12}n)$-typical, and $(\tilde H_1,\tilde H_2=\Theta(H_2))$
+satisfies every combinatorial clause of $h_0$-symbol-goodness: the
+triples of $\tilde H_2$ share the symbol $r_0$, absent from $\tilde H_1$,
+and every $H$ with $\tilde H_1\subseteq H\subseteq\tilde H_1\cup\tilde
+H_2$ features at most $h_0+1\le h$ symbols. We now run the proof of
+\cite[Theorem~5.7]{KKMP26} (via \cite[Lemmas~5.11, 5.12, 5.18, 5.20,
+5.22, 5.26]{KKMP26}) for this pair. Every step acts pointwise on
+$\LL_n(H)$ for $H\in\{\tilde H_1,\tilde H_1\cup\tilde H_2\}$ except at
+the two places below.
+
+\emph{(i) Typicality of a uniform completion.} In
+\cite[Lemmas~5.18, 5.22, 5.26]{KKMP26}, Fact~5.4 is invoked only to
+ensure $\Pr[\bL'\notin\Etyp]\le\exp(-\log^{11}n)$ for
+$\bL'\sim\Unif(\LL_n(H))$, which holds by definition once $H$ is
+$\exp(-\log^{11}n)$-typical. The remaining arguments need no isotopy: in
+Lemma~5.26, switching the column cycle of columns $\{c_1,c_2\}$ through
+row $r_1$ when it avoids $H$ (and doing nothing otherwise) is an
+involution on $\LL_n(H)$, so all but an
+$(n^3+1)\exp(-\log^{11}n)$-fraction of $\LL_n(H)$ stays in $\Ecyc$ after
+any single such switch; the symbol-occurrence condition of Lemma~5.20 holds for
+$H\in\{\tilde H_1,\tilde H_1\cup\tilde H_2\}$ because any symbol
+appearing $n$ times in $\tilde H_1$ already occupies column $y$ (at a
+row other than $x$, by compatibility) for each $(x,y,r_0)\in\tilde H_2$,
+while $r_0$ appears at most $h_0$ times in $H$, so every symbol
+compatible with $H$ at $(x,y)$ appears at most $h_0<h$ times in $H$; in Lemma~5.22, forbidding
+the rows of previously chosen excising intercalates removes at most
+$2h_0\log^{200}n=o(n^{1-3\eps})$ candidates per triple on $\Ecyc$, and
+$4\eps h_0<10^{-4}$. Finally, in the forward count of Lemma~5.11,
+re-randomizing by a uniform permutation of the symbols absent from
+$\tilde H_1$ preserves $\LL_n(\tilde H_1)$, and the number $N$ of
+$\eps$-clear $L\in\LL_n(\tilde H_1)$ satisfies
+\begin{equation}\label{eq:fwd}
+N=\bigl(1+O(n^{-c_0})\bigr)\,|\LL_n(\tilde H_1)|\,n^{-2\eps|\tilde H_2|}.
+\end{equation}
+
+\emph{(ii) Transfer of typicality to $\tilde H_1\cup\tilde H_2$.} The
+switching map $\phi_{\tilde H_2}$ of \cite[Definition~5.10]{KKMP26} sends
+$\eps$-clear squares in $\LL_n(\tilde H_1)$ into $\LL_n(\tilde
+H_1\cup\tilde H_2)$ with at most $n^{|\tilde H_2|}$ preimages per image
+(indexed by the rows $r_e$, $e\in\tilde H_2$). With \eqref{eq:fwd} this
+gives $\Pr[\tilde H_2\subseteq\bL\mid\tilde H_1\subseteq\bL]\ge\frac12
+n^{-(1+2\eps)|\tilde H_2|}\ge\exp(-\log^2n)$, hence directly
+\[
+\Pr[\bL\notin\Etyp\mid\tilde H_1\cup\tilde H_2\subseteq\bL]
+\le\frac{\Pr[\bL\notin\Etyp\mid\tilde H_1\subseteq\bL]}
+{\Pr[\tilde H_2\subseteq\bL\mid\tilde H_1\subseteq\bL]}
+\le\frac{\exp(-\log^{12}n)}{\exp(-\log^2n)}\le\exp(-\log^{11}n),
+\]
+with no isotopic family needed. So (i) applies to $\tilde H_1\cup\tilde
+H_2$, and the backward count of \cite[Lemma~5.12]{KKMP26} gives
+$N=(1+O(n^{-c_0}))\,|\LL_n(\tilde H_1\cup\tilde H_2)|\,n^{|\tilde
+H_2|}\,n^{-2\eps|\tilde H_2|}$. Dividing by \eqref{eq:fwd} and undoing
+$\Theta$ proves the theorem.
+\end{proof}
+
+\section{The second pair of rows, conditioned on a Hamiltonian first pair}\label{sec:walk}
+
+Let $\Lambda=\{\nu\vdash n:|\nu|<\log^2n,\ \nu_1=0\}$. The
+\emph{largest-part merge graph} $\Gmax$ on $\Lambda$ joins $\mu$ and
+$\nu$ when $\nu$ arises from $\mu$ by merging a part of size $s\ge2$ with
+a largest part $t=\max(\mu)$ into a part $u=s+t$. Merging only into a
+largest part is what makes both sides of the switching below tractable:
+$u>t$ forces $u$ to be the \emph{unique} largest part of $\nu$, and
+$t>n/\log^2n$ (as $n\le|\mu|\,t$), so that on the split side there are
+always at least $t$ choices of partner column. Also $2\le s\le u-2$.
+Repeatedly merging any part into a largest one reaches $(n)$ in fewer
+than $\log^2n$ steps, so $\Gmax$ is connected with diameter less than
+$2\log^2n$. Finally $Q(\nu)\ge Q_0(\nu)\ge(n^{|\nu|}|\nu|!)^{-1}\ge
+\exp(-2\log^3n)$ on $\Lambda$, and a direct computation gives
+$Q(\mu)/Q(\nu)=u/(\mu_s\mu_t st)$ for $s\ne t$ and $u/(\mu_s(\mu_s-1)s^2)$
+for $s=t$, which lies in $(2n^{-2},1]$.
+
+\begin{lemma}\label{lem:single}
+Both $\Pr[\Pi_{1,2}(\bL)\notin\Lambda]$ and $\Pr[\Pi(\bsig)\notin\Lambda]$
+are $\exp(-\Omega(\log^2n))$, and uniformly for $\nu\in\Lambda$,
+$\Pr[\Pi_{1,2}(\bL)=\nu]=(1+O(n^{-c_1}\log^2n))\,Q(\nu)$. In particular
+$\Pr[\Pi_{1,2}(\bL)=(n)]=(1+O(n^{-c_1}\log^2n))\,e/n$.
+\end{lemma}
+
+\begin{proof}
+The first bound is (S1) with $t=\log^2n-4\log n$. For the second, the
+cycle-count generating function
+$\sum_{\gamma\in S_n}x^{|\Pi(\gamma)|}=\prod_{j=0}^{n-1}(x+j)$ at $x=2$
+gives $\E[2^{|\Pi(\boldsymbol\gamma)|}]=n+1$ for uniform
+$\boldsymbol\gamma\in S_n$; as $|\DD_n|/n!\ge1/3$, Markov's inequality
+gives $\Pr[\Pi(\bsig)\notin\Lambda]\le3(n+1)2^{-\log^2n}$. Since
+$|\Lambda|\le\exp(\log^3n)$, some $\nu^*\in\Lambda$ has
+$\Pr[\Pi_{1,2}(\bL)=\nu^*]\ge\frac12\exp(-\log^3n)$. Along shortest paths
+from $\nu^*$ in $\Gmax$, (S4) changes the probability by a factor at
+least $\frac12n^{-2}$ per step, so all probabilities on $\Lambda$ stay
+above $\exp(-O(\log^3n))\gg\exp(-\log^9n)$ and (S4) applies at every
+step. Telescoping gives
+\[
+\frac{\Pr[\Pi_{1,2}(\bL)=\nu]}{\Pr[\Pi_{1,2}(\bL)=\nu^*]}=\bigl(1+O(n^{-c_1}\log^2n)\bigr)\frac{Q(\nu)}{Q(\nu^*)},
+\]
+and summing over $\Lambda$ fixes the normalization. Finally
+$Q((n))=(n-1)!/|\DD_n|=(1+O(1/n!))\,e/n$.
+\end{proof}
+
+Fix $(a,b)\in\{(3,4),(1,3)\}$, put $k=|\{1,2,a,b\}|\in\{4,3\}$ and
+$\Rrem=\{1,2\}\setminus\{a,b\}$, so $|\Rrem|=k-2$. For $\lambda\vdash n$
+with $\lambda_1=0$ let
+\[
+E_\lambda=\{L:\Pi_{1,2}(L)=(n),\ \Pi_{a,b}(L)=\lambda\},\quad
+P(\lambda)=\Pr\bigl[\Pi_{a,b}(\bL)=\lambda\bigm|\Pi_{1,2}(\bL)=(n)\bigr],\quad
+f(\lambda)=\frac{P(\lambda)}{Q(\lambda)}.
+\]
+We must show $f\approx1$ on $\Lambda$. Fix an edge $\{\mu,\nu\}$ of
+$\Gmax$ with parameters $s,t,u$, and write $\ts=\ts_{a,b}(L)$. Let
+$A_\mu$ be the set of $(L,y,y')$ with $L\in E_\mu$, $y$ on an $s$-cycle
+and $y'$ on a different $t$-cycle of $\ts$, and $A_\nu$ the set of
+$(L,y,y')$ with $L\in E_\nu$, $y,y'$ on the $u$-cycle and
+$y=\ts^{\,s}(y')$. Thus $|A_\mu|=\mu_s\mu_tst\,|E_\mu|$ (or
+$\mu_s(\mu_s-1)s^2|E_\mu|$ if $s=t$) and $|A_\nu|=u|E_\nu|$, so by the
+formula for $Q(\mu)/Q(\nu)$,
+\begin{equation}\label{eq:ratio}
+\frac{|A_\nu|}{|A_\mu|}=\frac{|E_\nu|}{|E_\mu|}\cdot\frac{Q(\mu)}{Q(\nu)}
+=\frac{f(\nu)}{f(\mu)}.
+\end{equation}
+For such a triple let $H_2(L,y,y')=\{(k+1,y,L_{b,y'}),(k+1,y',L_{b,y})\}$,
+the second row of an intercalate on rows $\{b,k+1\}$ and columns
+$\{y,y'\}$, and let $A'_\lambda\subseteq A_\lambda$ consist of the
+triples with $H_2(L,y,y')\subseteq L$. Switching this intercalate fixes
+rows $1,2,a$, so it preserves $\Pi_{1,2}(L)=(n)$, and by the switching
+rule it is a bijection $A'_\mu\leftrightarrow A'_\nu$; hence
+$|A'_\mu|=|A'_\nu|$.
+
+The only obstruction is admissibility: $H_2(L,y,y')$ must be compatible
+with $L[[k]]$. Row $b$ never conflicts since $y\ne y'$. Row $a$ never
+conflicts either: $L_{a,y}=L_{b,y'}$ means $\ts(y')=y$ and
+$L_{a,y'}=L_{b,y}$ means $\ts(y)=y'$, impossible on the split side
+because $y,y'$ lie on different cycles, and on the merged side because
+$y=\ts^{\,s}(y')$ with $2\le s\le u-2$. Hence $(L[[k]],H_2(L,y,y'))$ is
+incompatible if and only if, for some $r\in\Rrem$,
+\begin{equation}\label{eq:conflict}
+(r,y,L_{b,y'})\in L\qquad\text{or}\qquad(r,y',L_{b,y})\in L.
+\end{equation}
+
+\begin{lemma}\label{lem:compat}
+Let $\alpha_\lambda$ be the fraction of triples in $A_\lambda$ for which
+$L[[k]]$ and $H_2(L,y,y')$ are compatible. Then
+$1-\alpha_\mu\le4\log^2n/n$, and if $f(\nu)\ge1/8$, then
+$1-\alpha_\nu=O(n^{-1/5})$.
+\end{lemma}
+
+\begin{proof}
+For the split side $\mu$, fix $L\in E_\mu$ and $y$. Each row of $L$ is a
+permutation, so at most $2|\Rrem|\le4$ columns $y'$ satisfy
+\eqref{eq:conflict}, out of at least $t>n/\log^2n$ valid choices of $y'$;
+hence $1-\alpha_\mu\le4\log^2n/n$.
+
+For the merged side $\nu$, suppose $f(\nu)\ge1/8$. Here the cycle
+structure in rows $a,b$ forces $y'=\ts^{-s}(y)$, so a conflict is a
+genuine coincidence between row $r$ and rows $a,b$, and we need to show
+such coincidences are rare \emph{conditionally on} $\Pi_{1,2}(\bL)=(n)$. We cannot condition on the
+four rows at once with the precision needed, so we first condition on
+rows $\{a,b\}$ only. Let $\mathcal H(\nu)$ be the set of $2\times n$
+Latin rectangles $H_0$ on rows $\{a,b\}$ with $\Pi_{a,b}(H_0)=\nu$. They
+are pairwise incompatible and isotopic, and by Lemma~\ref{lem:single}
+and row symmetry $|\mathcal H(\nu)|\Pr[H_0\subseteq\bL]=(1+o(1))Q(\nu)
+\ge\exp(-\log^{10}n)$, so each $H_0$ is
+$\exp(-\log^{10}n)$-non-degenerate and (S3) applies unmodified.
+
+Fix $H_0\in\mathcal H(\nu)$, let $\gamma=\ts_{a,b}(H_0)$ with $u$-cycle
+$C_u$, and let $P_s=\{(y,y')\in C_u^2:y=\gamma^s(y')\}$, so $|P_s|=u$.
+For $r\in\Rrem$ let $X^{(1)}_r$ and $X^{(2)}_r$ count the pairs in $P_s$
+with $(r,y,(H_0)_{b,y'})\in\bL$, respectively $(r,y',(H_0)_{b,y})\in\bL$.
+For any four pairs $S\subseteq P_s$ the $y$'s are distinct, as are the
+$y'$'s and the corresponding symbols, and each triple
+$(r,y,(H_0)_{b,y'})$ is compatible with $H_0$: $r\notin\{a,b\}$,
+$(H_0)_{b,y'}\ne(H_0)_{b,y}$, and
+$(H_0)_{b,y'}=(H_0)_{a,\gamma(y')}\ne(H_0)_{a,\gamma^s(y')}=(H_0)_{a,y}$.
+Symmetrically $(H_0)_{b,y}=(H_0)_{a,\gamma^{s+1}(y')}\ne(H_0)_{a,y'}$
+since $3\le s+1\le u-1$. So the four triples of either kind form an $H_2$
+making $(H_0,H_2)$ $4$-row-good, and (S3) with $h=4$, summed over
+$\binom u4\le n^4/24$ choices of $S$, gives
+\[
+\E\Bigl[\tbinom{X^{(\iota)}_r}{4}\Bigm|H_0\subseteq\bL\Bigr]
+=\tbinom u4\bigl(1+O(n^{-c_4})\bigr)n^{-4}<1\qquad(\iota=1,2).
+\]
+With $T=\lceil n^{3/4}\rceil$, Markov's inequality gives
+$\Pr[X^{(\iota)}_r\ge T\mid H_0\subseteq\bL]\le\binom T4^{-1}=O(n^{-3})$.
+Summing over the at most four pairs $(r,\iota)$ and averaging over
+$H_0\in\mathcal H(\nu)$, the number $I(\bL)\le u$ of conflicting pairs
+satisfies $\Pr[I(\bL)\ge4T\mid\Pi_{a,b}(\bL)=\nu]=O(n^{-3})$.
+
+Now we pay for the remaining conditioning. Since $\Pi_{a,b}(\bL)$ has the
+law of $\Pi_{1,2}(\bL)$, Lemma~\ref{lem:single} and $f(\nu)\ge1/8$ give
+\[
+\Pr\bigl[\Pi_{1,2}(\bL)=(n)\bigm|\Pi_{a,b}(\bL)=\nu\bigr]
+=\frac{\Pr[\Pi_{1,2}(\bL)=(n)]\,Q(\nu)f(\nu)}{\Pr[\Pi_{a,b}(\bL)=\nu]}
+=(1+o(1))\frac en f(\nu)\ge\frac1{4n},
+\]
+so $\Pr[I(\bL)\ge4T\mid\bL\in E_\nu]=O(n^{-2})$, and
+$1-\alpha_\nu=\E[I(\bL)\mid\bL\in E_\nu]/u\le4T\log^2n/n+O(n^{-2})=O(n^{-1/5})$.
+The fourth moment is what leaves room for the factor-$n$ loss in this
+last step.
+\end{proof}
+
+\begin{theorem}\label{thm:cond}
+Let $c=\min(c_0,c_1,1/5)$. Uniformly for both $(a,b)\in\{(3,4),(1,3)\}$
+and all $\nu\in\Lambda$, $P(\nu)=(1+O(n^{-c}\log^2n))\,Q(\nu)$.
+\end{theorem}
+
+\begin{proof}
+We first show that along an edge $\{\mu,\nu\}$ of $\Gmax$ with
+$\max(f(\mu),f(\nu))\ge1/4$,
+\begin{equation}\label{eq:step}
+f(\mu)=\bigl(1+O(n^{-c})\bigr)f(\nu).
+\end{equation}
+For $\lambda\in\{\mu,\nu\}$, every $L\in E_\lambda$ carries the same
+number of pairs $(y,y')$, and $E_\lambda$ is a union of sets
+$\LL_n(H_1)$ over $k\times n$ rectangles $H_1$ on rows $[k]$. So if
+$\Pr[\bL\in E_\lambda]\ge\exp(-\log^{10}n)$, Lemma~\ref{lem:markov}
+confines non-typical $L[[k]]$ to an $\exp(-\log^{18}n)$-fraction of
+$A_\lambda$, while on typical $L[[k]]$ and compatible $(y,y')$
+Theorem~\ref{thm:pointwise} (with $h_0=k$, $|H_2|=2$, $r_0=k+1$) gives
+conditional probability $(1+O(n^{-c_0}))n^{-2}$ for $H_2\subseteq\bL$;
+incompatible pairs contribute nothing, and each non-typical triple
+contributes at most $1=n^2\cdot n^{-2}$ to $|A'_\lambda|$. Hence
+\begin{equation}\label{eq:Aprime}
+|A'_\lambda|=\Bigl(\bigl(1+O(n^{-c_0})\bigr)\alpha_\lambda+O\bigl(e^{-\log^{17}n}\bigr)\Bigr)n^{-2}|A_\lambda|.
+\end{equation}
+
+Suppose $f(\mu)\ge1/4$. Then $\Pr[\bL\in E_\mu]=\Pr[\Pi_{1,2}(\bL)=(n)]\,
+Q(\mu)f(\mu)\ge\exp(-3\log^3n)$, so \eqref{eq:Aprime} and
+Lemma~\ref{lem:compat} give $|A'_\mu|=(1+O(n^{-c}))n^{-2}|A_\mu|$. As
+$|A'_\nu|=|A'_\mu|$, $|A_\mu|\ge|E_\mu|$ and $|A'_\nu|\le n|E_\nu|$, we get
+$\Pr[\bL\in E_\nu]\ge\Pr[\bL\in E_\mu]/(3n^3)\ge\exp(-\log^{10}n)$, so
+\eqref{eq:Aprime} holds for $\nu$ too. Using only $\alpha_\nu\le1$ there,
+\eqref{eq:ratio} gives $f(\nu)/f(\mu)=|A_\nu|/|A_\mu|\ge1-O(n^{-c})$, so
+$f(\nu)\ge1/8$; now Lemma~\ref{lem:compat} gives
+$\alpha_\nu=1-O(n^{-1/5})$, and dividing the two instances of
+\eqref{eq:Aprime} and using \eqref{eq:ratio} yields \eqref{eq:step}. If
+instead $f(\nu)\ge1/4$, Lemma~\ref{lem:compat} and \eqref{eq:Aprime}
+give $|A'_\nu|=(1+O(n^{-c}))n^{-2}|A_\nu|$; then $|A'_\mu|=|A'_\nu|$
+yields $\Pr[\bL\in E_\mu]\ge\Pr[\bL\in E_\nu]/(3n^4)\ge\exp(-\log^{10}n)$,
+so \eqref{eq:Aprime} and Lemma~\ref{lem:compat} apply to $\mu$ and
+\eqref{eq:step} follows in the same way.
+
+By (S1) and Lemma~\ref{lem:single},
+$\sum_{\nu\notin\Lambda}P(\nu)\le\Pr[|\Pi_{a,b}(\bL)|\ge\log^2n]/\Pr[\Pi_{1,2}(\bL)=(n)]
+=\exp(-\Omega(\log^2n))$. Since $\sum_\Lambda Q f=\sum_\Lambda P$ and
+$\sum_\Lambda Q$ are both $1-\exp(-\Omega(\log^2n))$, some
+$\nu^*\in\Lambda$ has $f(\nu^*)\ge1/2$. Walking from $\nu^*$ along
+shortest paths of $\Gmax$ (length below $2\log^2n$), the accumulated
+factor $(1-O(n^{-c}))^{2\log^2n}\ge2/3$ keeps $f\ge1/4$ at every vertex
+reached, so \eqref{eq:step} applies at each step and telescopes to
+$f(\nu)=(1+O(n^{-c}\log^2n))f(\nu^*)$ on $\Lambda$. Multiplying by
+$Q(\nu)$ and summing over $\Lambda$ gives
+$f(\nu^*)=1+O(n^{-c}\log^2n)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $c=\min(c_0,c_1,1/5)$. Item~(1) is
+$\E H(\bL)=\binom n2\Pr[\Pi_{1,2}(\bL)=(n)]$ and Lemma~\ref{lem:single}.
+For item~(2), Theorem~\ref{thm:cond} gives the pointwise statement on
+$\Lambda$, and $P(\Lambda^c)$, $Q(\Lambda^c)$ are
+$\exp(-\Omega(\log^2n))$, so
+$\dtv=\frac12\sum_\nu|P(\nu)-Q(\nu)|=O(n^{-c}\log^2n)$; evaluating at
+$\nu=(n)$ and multiplying by Lemma~\ref{lem:single} gives the joint
+probability. For item~(3), grouping ordered pairs of row pairs by their
+overlap and using row symmetry,
+\[
+\E H(\bL)^2=\E H(\bL)+n(n-1)(n-2)\,p_{\cap}+\tbinom n2\tbinom{n-2}2\,p_{\sqcup},
+\]
+where $p_\cap=\Pr[\Pi_{1,2}(\bL)=\Pi_{1,3}(\bL)=(n)]$ and
+$p_\sqcup=\Pr[\Pi_{1,2}(\bL)=\Pi_{3,4}(\bL)=(n)]$. By item~(2) the first
+two terms are $O(n)$, and
+$\binom n2\binom{n-2}2p_\sqcup=\frac{e^2}4n^2+O(n^{2-c}\log^2n)$, which
+matches $(\E H(\bL))^2=\frac{e^2}4n^2+O(n^{2-c}\log^2n)$. Hence
+$\Var H(\bL)=O(n^{2-c}\log^2n)$, and Chebyshev's inequality gives the
+concentration bound; $\eta=1/2$ gives $\Pr[H(\bL)=0]=O(n^{-c}\log^2n)$.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+The language models Gemini 4 Carbon, GPT-6 Luna, Claude Opus 5.5, and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. Standalone verification scripts are archived at \url{https://doi.org/10.5281/zenodo.25039462}.
+
+\begin{thebibliography}{GKKP26}
+
+\bibitem[CGW08]{CGW08}
+N.~J. Cavenagh, C.~Greenhill, and I.~M. Wanless,
+The cycle structure of two rows in a random Latin square,
+\emph{Random Structures \& Algorithms} \textbf{33} (2008), no.~3, 286--309.
+
+\bibitem[GMW25]{GMW25}
+M.~J. Gill, A.~Mammoliti, and I.~M. Wanless,
+Canonical labelling of Latin squares in average-case polynomial time,
+\emph{Random Structures \& Algorithms} \textbf{66} (2025), no.~4,
+e70015; arXiv:2402.06205.
+
+\bibitem[GKKP26]{GKKP26}
+C.~Greenhill, L.~Kopfov\'a, M.~Kwan, and K.~Petrova,
+On the probability that a random Latin square is all-even,
+arXiv:2610.13487, 2026.
+
+\bibitem[KKMP26]{KKMP26}
+L.~Kopfov\'a, M.~Kwan, R.~Montgomery, and K.~Petrova,
+Asymptotic probabilities in random Latin squares,
+arXiv:2611.24564, 2026.
+
+\bibitem[KSS22]{KSS22}
+M.~Kwan, A.~Sah, and M.~Sawhney,
+Large deviations in random Latin squares,
+\emph{Bull. Lond. Math. Soc.} \textbf{54} (2022), no.~4, 1420--1438;
+doi:10.1112/blms.12638.
+
+\end{thebibliography}
+
+\end{document}
